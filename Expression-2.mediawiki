@@ -7,7 +7,7 @@ The syntax in the Expression 2 will take some time to get used to, but will give
 In Expression 2 conditionals, numbers are considered false if they equal 0. Otherwise, they are considered true.
 Functions and methods which conceptually return "true" or "false" return 1 and 0 respectively.
 
-:{|style="background:#E6E6FA"
+{|style="background:#E6E6FA"
 !align="left" width="200"| Syntax
 !align="left" width="450"| Example
 !align="left" width="1100"| Description
@@ -49,7 +49,7 @@ Can also be used to check if a variable has changed.
 
 In Expression 2, all variables must start with a capital letter. For instance:
 
-:{|style="background:#E6E6FA"
+{|style="background:#E6E6FA"
 !align="left" width="200"| Syntax
 !align="left" width="1100"| Description
 |-
@@ -63,16 +63,15 @@ In Expression 2, all variables must start with a capital letter. For instance:
 The trigger directive can selectively enable or disable inputs from triggering executions.
 Possible values are all/none, but also a list of inputs.
 
-:{|
-| Syntax
-| Description
+{|style="background:#E6E6FA"
+!align="left" width="200"| Syntax
+!align="left" width="1100"| Description
 |-
 | @trigger all || Default behavior, inputs always trigger executions
 |-
 | @trigger none  || Will never trigger from inputs, only timers, etc
 |-
 | @trigger Time Button || Will only trigger if the inputs Time or Button has changed
-|-
 |}
 
 =====@model directive=====
@@ -91,7 +90,7 @@ Note:
 ===Loops===
 E2 features three types of loop: while loops, for loops and foreach loops. These allow instructions to be repeated many times in one execution, rather than relying on multiple executions to perform repeat tasks. Be aware that loops that perform too many instructions during an execution will exceed the E2's op quota and cause it to stop running (see "Performance" below).
 
-:{|style="background:#E6E6FA"
+{|style="background:#E6E6FA"
 !align="left" width="200"| Syntax
 !align="left" width="450"| Example
 !align="left" width="1100"| Description
@@ -117,7 +116,7 @@ Did some performance tests in Garry's Mod to see what it could churn out:
 Although E2 can do a lot, it has quotas to prevent servers from lagging. If the amount of ops used in a tick exceeds the tickquota, then the expression shuts down. Every tick, the ops used minus the softquota is added to a counter, if that counter exceeds the hardquota, then the expression shuts down. If your expression is shutting down, then it is recommended you learn better coding practices, such as storing commonly used values in a variable.
 
 ===Editor Shortcut Keys===
-:{|style="background:#E6E6FA"
+{|style="background:#E6E6FA"
 !align="left" width="150"| Shortcut
 !align="left" width="250"| Description
 |-
@@ -185,7 +184,7 @@ Still can't find the tutorial you need?
 [http://www.wiremod.com/forum/expression-2-discussion-help/ Ask for help.]
 
 ==Console Commands==
-:{|style="background:#E6E6FA"
+{|style="background:#E6E6FA"
 !align="left" width="210"| Command
 !align="left" width="*"| Description
 |-
@@ -205,3 +204,568 @@ Still can't find the tutorial you need?
 Note: Most E2 addons do not register themselves as extensions and thus cannot be turned on or off with the above commands. A notable exception is the [[propcore]] extension in the UWSVN, which is disabled by default.
 
 Also, you must run wire_expression2_reload in order for enabling/disabling extensions to take effect.
+
+==Datatypes==
+Expression2 uses several datatypes and to keep the wiki at a reasonable size we use a shorthand for those datatypes, here is a list of all the shorthands used and the datatype they represent.
+{|style="background:#E6E6FA"
+!align="left" width="*"| Shorthand
+!align="left" width="150"| Datatype
+|-
+|[[File:Type-Number.png]] || [[#Number|Number]]
+|-
+|[[File:Type-Vector2.png]] / [[File:Type-Vector.png]] / [[File:Type-Vector4.png]] || [[#Vector|2D / 3D / 4D Vector]]
+|-
+|[[File:Type-Angle.png]] || [[#Angle|Angle]]
+|-
+|[[File:Type-String.png]] || [[#String|String]]
+|-
+|[[File:Type-Entity.png]] || [[#Entity|Entity]]
+|-
+|[[File:Type-Array.png]] || [[#Array|Array]]
+|-
+|[[File:Type-Table.png]] || [[#Table|Table]]
+|-
+|[[File:Type-RangerData.png]] || [[#Built-In_Ranger|Ranger Data]]
+|-
+|[[File:Type-Bone.png]] || [[#Bone|Bone]]
+|-
+|[[File:Type-Matrix2.png]] / [[File:Type-Matrix.png]] / [[File:Type-Matrix4.png]] || [[#Matrix|2x2 / 3x3 / 4x4 Matrix]]
+|-
+|[[File:Type-WireLink.png]] || [[#Wirelink|Wirelink]]
+|-
+|[[File:Type-ComplexNumber.png]] || [[#Complex|Complex number]]
+|-
+|[[File:Type-Quaternion.png]] || [[#Quaternion|Quaternion]]
+|-
+|}
+
+===Number===
+====Description====
+Numbers, lots of them...
+
+====Commands====
+{|style="background:#E6E6FA"
+!align="left" width="150"| Function
+!align="left" width="60"| Returns
+!align="left" width="1000"| Description
+|-
+|N + N || [[File:Type-Number.png]] || Addition
+|-
+|N - N || [[File:Type-Number.png]] || Subtraction
+|-
+|N * N || [[File:Type-Number.png]] || Multiplication
+|-
+|N / N || [[File:Type-Number.png]] || Division
+|-
+|N ^ N || [[File:Type-Number.png]] || Exponentiation (N to the power of N)
+|-
+|N % N || [[File:Type-Number.png]] || Modulo, returns the Remainder after Argument 1 has been divided by Argument 2. Note "-1 % 3 = 2"
+|-
+|mod(N, N) || [[File:Type-Number.png]] || Modulo, returns the Remainder after Argument 1 has been divided by Argument 2. Note "mod(-1, 3) = -1"
+|-
+|sqrt(N) || [[File:Type-Number.png]] || Returns the Square Root of the Argument
+|-
+|cbrt(N) || [[File:Type-Number.png]] || Returns the Cube Root of the Argument
+|-
+|root(N, N) || [[File:Type-Number.png]] || Returns the Nth Root of the first Argument
+|-
+|e() || [[File:Type-Number.png]] || Returns Euler's Constant
+|-
+|exp(N) || [[File:Type-Number.png]] || Returns e to the power of the Argument (same as e()^N but shorter and faster this way)
+|-
+|ln(N) || [[File:Type-Number.png]] ||  Returns the logarithm to base e of the Argument
+|-
+|log2(N) || [[File:Type-Number.png]] || Returns the logarithm to base 2 of the Argument
+|-
+|log10(N) || [[File:Type-Number.png]] ||  Returns the logarithm to base 10 of the Argument
+|-
+|log(N,N) || [[File:Type-Number.png]] ||  Returns the logarithm to base Argument 2 of Argument 1
+|-
+|abs(N) || [[File:Type-Number.png]] || Returns the Magnitude of the Argument
+|-
+|ceil(N) || [[File:Type-Number.png]] || Rounds the Argument up to the nearest Integer
+|-
+|ceil(N,N) || [[File:Type-Number.png]] || Rounds Argument 1 up to Argument 2's decimal precision
+|-
+|floor(N) || [[File:Type-Number.png]] || Rounds the Argument down to the nearest Integer
+|-
+|floor(N,N) || [[File:Type-Number.png]] || Rounds Argument 1 down to Argument 2's decimal precision
+|-
+|round(N) || [[File:Type-Number.png]] || Rounds the Argument to the nearest Integer
+|-
+|round(N,N) || [[File:Type-Number.png]] ||  Rounds Argument 1 to Argument 2's decimal precision
+|-
+|int(N) || [[File:Type-Number.png]] || Returns the Integer part of the Argument (same as floor(N))
+|-
+|frac(N) || [[File:Type-Number.png]] || Returns the Fractional part of the Argument (same as N - floor(N))
+|-
+|clamp(N,N,N) || [[File:Type-Number.png]] || If Arg1 <= Arg2 (min) returns Arg2; If Arg1 >= Arg3 (max) returns Arg3; otherwise returns Arg1.
+|-
+|inrange(N,N<sub>2</sub>,N<sub>3</sub>) || [[File:Type-Number.png]] || Returns 1 if ''N'' is in the interval [''N<sub>2</sub>''; ''N<sub>3</sub>''], 0 otherwise. This means it is equivalent to ((''N<sub>2</sub>'' <= ''N'') & (''N'' <= ''N<sub>3</sub>''))
+|-
+|sign(N) || [[File:Type-Number.png]] || Returns the sign of argument (-1,0,1) [''sign(N) = N / abs(N)'' ]
+|-
+|min(N,N) || [[File:Type-Number.png]] || Returns the lowest value Argument
+|-
+|min(N,N,N) || [[File:Type-Number.png]] || Returns the lowest value Argument
+|-
+|min(N,N,N,N) || [[File:Type-Number.png]] || Returns the lowest value Argument
+|-
+|max(N,N) || [[File:Type-Number.png]] || Returns the highest value Argument
+|-
+|max(N,N,N) || [[File:Type-Number.png]] || Returns the highest value Argument
+|-
+|max(N,N,N,N) || [[File:Type-Number.png]] || Returns the highest value Argument
+|-
+|random() || [[File:Type-Number.png]] || Returns a random floating-point number between 0 and 1 [''0 <= x < 1 '']
+|-
+|random(N) || [[File:Type-Number.png]] || Returns a random floating-point number between 0 and the specified value [''0 <= x < a '']
+|-
+|random(N,N) || [[File:Type-Number.png]] || Returns a random floating-point number between the specified interval [''a <= x < b '']
+|-
+|randint(N) || [[File:Type-Number.png]] || Returns a random integer from 1 to the specified value [''1 <= x <= a'' ]
+|-
+|randint(N,N) || [[File:Type-Number.png]] || Returns a random integer in the specified interval [''a <= x <= b '']
+|-
+|pi() || [[File:Type-Number.png]] || Returns the constant PI
+|-
+|toRad(N) || [[File:Type-Number.png]] || Converts Degree angles to Radian angles
+|-
+|toDeg(N) || [[File:Type-Number.png]] || Converts Radian angles to Degree angles
+|-
+|sin(N) || [[File:Type-Number.png]] || Returns the sine of N degrees 
+|-
+|cos(N) || [[File:Type-Number.png]] || Returns the cosine of N degrees 
+|-
+|tan(N) || [[File:Type-Number.png]] || Returns the tangent of N degrees 
+|-
+|cot(N) || [[File:Type-Number.png]] || Returns the cotangent of N degrees 
+|-
+|sec(N) || [[File:Type-Number.png]] || Returns the secant of N degrees 
+|-
+|csc(N) || [[File:Type-Number.png]] || Returns the cosecant of N degrees 
+|-
+|asin(N) || [[File:Type-Number.png]] || Returns the inverse sine of the argument, in degrees
+|-
+|acos(N) || [[File:Type-Number.png]] || Returns the inverse cosine of the argument, in degrees
+|-
+|atan(N) || [[File:Type-Number.png]] || Returns the inverse tangent of the argument, in degrees
+|-
+|atan(N,N) || [[File:Type-Number.png]] || Returns the inverse tangent of the arguments (arg1 / arg2), in degrees. This function accounts for positive/negative arguments, and arguments at or close to 0. Commonly known as atan2.
+|-
+|sinh(N) || [[File:Type-Number.png]] || Returns the hyperbolic sine of N
+|-
+|cosh(N) || [[File:Type-Number.png]] || Returns the hyperbolic cosine of N
+|-
+|tanh(N) || [[File:Type-Number.png]] || Returns the hyperbolic tangent of N
+|-
+|coth(N) || [[File:Type-Number.png]] || Returns the hyperbolic cotangent of N
+|-
+|sech(N) || [[File:Type-Number.png]] || Returns the hyperbolic secant of N 
+|-
+|csch(N) || [[File:Type-Number.png]] || Returns the hyperbolic cosecant of N 
+|-
+|sinr(N) || [[File:Type-Number.png]] || Returns the sine of N radians 
+|-
+|cosr(N) || [[File:Type-Number.png]] || Returns the cosine of N radians 
+|-
+|tanr(N) || [[File:Type-Number.png]] || Returns the tangent of N radians 
+|-
+|cotr(N) || [[File:Type-Number.png]] || Returns the cotangent of N radians
+|-
+|secr(N) || [[File:Type-Number.png]] || Returns the secant of N radians 
+|-
+|cscr(N) || [[File:Type-Number.png]] || Returns the cosecant of N radians
+|-
+|asinr(N) || [[File:Type-Number.png]] || Returns the inverse sine of the argument, in radians
+|-
+|acosr(N) || [[File:Type-Number.png]] || Returns the inverse cosine of the argument, in radians
+|-
+|atanr(N) || [[File:Type-Number.png]] || Returns the inverse tangent of the argument, in radians
+|-
+|atanr(N,N) || [[File:Type-Number.png]] || Returns the inverse tangent of the arguments (arg1 / arg2), in radians. This function accounts for positive/negative arguments, and arguments at or close to 0. Commonly known as atan2.
+|-
+|A = B || [[File:Type-Number.png]] || Assignment (set A equal to B)
+|-
+|A++ || [[File:Type-Number.png]] || Assignment adding 1 (increases A by 1, same as "A += 1")
+|-
+|A--  || [[File:Type-Number.png]] || Assignment subtracting 1 (decreases A by 1, same as "A -= 1")
+|-
+|A += B || [[File:Type-Number.png]] || Assignment using addition (increases A by B, same as "A = (A + B)")
+|-
+|A -= B || [[File:Type-Number.png]] || Assignment using subtraction (decreases A by B, same as "A = (A - B)")
+|-
+|A /= B || [[File:Type-Number.png]] || Assignment using division 
+|-
+|A %= B || [[File:Type-Number.png]] || Assignment using modulo
+|-
+|A ^= B || [[File:Type-Number.png]] || Assignment using exponentiation  
+|-
+|A == B || [[File:Type-Number.png]] || Returns 1 if A is equal to B
+|-
+|A != B || [[File:Type-Number.png]] || Returns 1 if A is not equal to B
+|-
+|A > B || [[File:Type-Number.png]] || Returns 1 if A is greater than B
+|-
+|A < B || [[File:Type-Number.png]] || Returns 1 if A is less than B
+|-
+|A >= B || [[File:Type-Number.png]] || Returns 1 if A is greater or equal to B
+|-
+|A <= B || [[File:Type-Number.png]] || Returns 1 if A is less than or equal to B
+|-
+|}
+
+===String===
+
+====Description====
+String support allows you to manipulate text with E2. Text screens now have an input for strings.
+
+====Commands====
+Create a string by wrapping the text in quotation marks, for example; "text goes here". Equal (==) and Not equal (!=) operators are available, as is concatenation (+), for joining strings and numbers in any order. Concatenation returns a string. The first character of a string has the index 1. Negative indices are counted from the end of the string, with the last character being -1. Positive indices will be capped to the string's length.
+{|style="background:#E6E6FA"
+!align="left" width="150"| Function
+!align="left" width="60"| Returns
+!align="left" width="1000"| Description
+|-
+|S[N] || [[File:Type-String.png]] || Returns Nth letter of the string, formatted as a string. Read-only.
+|-
+|S:index(N) || [[File:Type-String.png]] || Returns Nth letter of the string, formatted as a string.
+|-
+|S:length() || [[File:Type-Number.png]] || Returns the length of the string.
+|-
+|S:upper() || [[File:Type-String.png]] || All characters are made uppercase
+|-
+|S:lower() || [[File:Type-String.png]] || All characters are made lowercase
+|-
+|S:sub(N) || [[File:Type-String.png]] || Returns a substring, starting at the number argument and ending at the end of the string
+|-
+|S:sub(N,N) || [[File:Type-String.png]] || Returns a substring, starting at the first number argument and ending at the second
+|-
+|S:left(N) || [[File:Type-String.png]] || Returns N amount of characters starting from the leftmost character
+|-
+|S:right(N) || [[File:Type-String.png]] || Returns N amount of characters starting from the rightmost character
+|-
+|S:find(S) || [[File:Type-Number.png]] || Returns the 1st occurrence of the string S, returns 0 if not found
+|-
+|S:find(S, N) || [[File:Type-Number.png]] || Returns the 1st occurrence of the string S starting at N and going to the end of the string, returns 0 if not found
+|-
+|S:findRE(S) || [[File:Type-Number.png]] || Returns the 1st occurrence of the string S using REGEX functions, returns 0 if not found
+|-
+|S:findRE(S, N) || [[File:Type-Number.png]] || Returns the 1st occurrence of the string S starting at N and going to the end of the string using REGEX functions, returns 0 if not found
+|-
+|S:explode(S) || [[File:Type-Array.png]] || Splits the string into an array, along the boundaries formed by the string S. See also [[String.Explode]]
+|-
+|S:repeat(N) || [[File:Type-String.png]] || Repeats the input string N times
+|-
+|S:trim() || [[File:Type-String.png]] || Trims away spaces at the beginning and end of a string
+|-
+|S:trimLeft() || [[File:Type-String.png]] || Trims away opening spaces on the string
+|-
+|S:trimRight() || [[File:Type-String.png]] || Trims away spaces at the end of a string
+|-
+|S:replace(S,S) || [[File:Type-String.png]] || Finds and replaces every occurrence of the first argument with the second argument
+|-
+|S:replaceRE(S,S) || [[File:Type-String.png]] || Finds and replaces every occurrence of the first argument using REGEX with the second argument
+|-
+|S:reverse() || [[File:Type-String.png]] || Returns a reversed version of ''S''
+|-
+|S:toNumber() || [[File:Type-Number.png]] || Parses a number from a string.
+|-
+|S:toNumber(N) || [[File:Type-Number.png]] || Parses a number from a string. The argument given is the base. I.e. toNumber(16) will parse hex.
+|-
+|toString(N) || [[File:Type-String.png]] || Formats a number as a string. (Numbers may be concatenated into a string without using this function)
+|-
+|N:toString() || [[File:Type-String.png]] || Formats a number as a string. (Numbers may be concatenated into a string without using this function)
+|-
+|toString(N,N) || [[File:Type-String.png]] || Formats a number as a string, using argument 2 as the base. i.e. using 16 for base would convert the number to hex.
+|-
+|N:toString(N) || [[File:Type-String.png]] || Formats a number as a string, using argument 2 as the base. i.e. using 16 for base would convert the number to hex.
+|-
+|toChar(N) || [[File:Type-String.png]] || Returns a one-character string from its [http://en.wikipedia.org/wiki/ASCII ASCII code], where 32 = argument 1 = 255. An empty string is returned for numbers outside that range.
+|-
+|toByte(S) || [[File:Type-Number.png]] || Returns the ASCII code of the 1st character in the string
+|-
+|toByte(S,N) || [[File:Type-Number.png]] || Returns the ASCII code of the Nth character in the string
+|-
+|format(S,...) || [[File:Type-String.png]] || Formats a values exactly like Lua's [http://www.lua.org/manual/5.1/manual.html#pdf-string.format string.format]. Any number and type of parameter can be passed through the "...". Prints errors to the chat area.
+|-
+|S:match(S2) || [[File:Type-Array.png]] || runs [http://wiki.garrysmod.com/page/string/match string.match](''S'', ''S2'') and returns the sub-captures as an array.
+|-
+|S:match(S2,N) || [[File:Type-Array.png]] || runs [http://wiki.garrysmod.com/page/string/match string.match](''S'', ''S2'', ''N'') and returns the sub-captures as an array.
+|-
+|S:matchFirst(S2) || [[File:Type-String.png]] || runs [http://wiki.garrysmod.com/page/string/match string.match](''S'', ''S2'') and returns the first match or an empty string if the match failed.
+|-
+|S:matchFirst(S2,N) || [[File:Type-String.png]] || runs [http://wiki.garrysmod.com/page/string/match string.match](''S'', ''S2'', ''N'') and returns the first match or an empty string if the match failed.
+|}
+
+===Entity===
+====Description====
+These entity functions allow you to get information from, and directly manipulate, entities in the game world (such as props). Entities can be found using many methods, from target finders, entity markers and even the expression itself with entity() from selfaware.
+
+Since the expression collects the data directly from the entity, it is much faster to handle calculations from within the E2 than having a beacon-sensor send its information to the gate.
+
+A valid entity will return true in an if-statement. This is helpful for preventing LUA errors resulting from using entity commands on entities which have been destroyed.
+
+====Commands====
+The only operators available for entities are equal and not equal. In addition, if(Entity) will return true only if there is a valid entity.
+{|style="background:#E6E6FA"
+!align="left" width="150"| Function
+!align="left" width="60"| Returns
+!align="left" width="1000"| Description
+|-
+|entity(N) || [[File:Type-Entity.png]] || Gets the entity associated with the ID. If no ID is specified, this gets the entity of the expression chip in which this line is written.
+|-
+|owner() || [[File:Type-Entity.png]] || Gets the owner of the expression ( same as entity():owner() )
+|-
+|E:id() || [[File:Type-Number.png]] || Gets the numeric id of an entity
+|-
+|noentity() || [[File:Type-Entity.png]] || Returns an invalid entity
+|-
+|E[S,&lt;type&gt;]=X || &nbsp; || Saves the value to the entity with the specified index string
+|-
+|E[S,type]=X || &lt;type&gt; || Retrieves the requested data from the string
+|-
+|E:type() || [[File:Type-String.png]] || Gets the class of an entity
+|-
+|E:model() || [[File:Type-String.png]] || Gets the model of an entity
+|-
+|E:owner() || [[File:Type-Entity.png]] || Gets the owner of an entity
+|-
+|E:name() || [[File:Type-String.png]] || Gets the name of a player 
+|-
+|E:steamID() || [[File:Type-String.png]] || Gets the steam ID of the player
+|-
+|E:isSteamFriend(E) || [[File:Type-Number.png]] || Returns if the given Entity is a steam friend of the first Entity
+|-
+|E:steamFriends() || [[File:Type-Array.png]] || Returns an array with E's steam friends on the server E is playing on
+|-
+|players() || [[File:Type-Array.png]] || Returns an array containing all players on the server
+|-
+|playersAdmins() || [[File:Type-Array.png]] || Returns an array containing all admins on the server
+|-
+|playersSuperAdmins()  || [[File:Type-Array.png]] || Returns an array containing all super admins on the server
+|-
+|E:pos() || [[File:Type-Vector.png]] || Gets the position of the entity
+|-
+|E:eye() || [[File:Type-Vector.png]] || Gets a players view direction else entity forward direction
+|-
+|E:eyeAngles() || [[File:Type-Angle.png]] || Gets a players view direction
+|-
+|E:eyeTrace() || [[File:Type-RangerData.png]] || Performs a quick trace from the player's eye. Equivalent to rangerOffset(16384, E:shootPos(), E:eye()), but faster. Does not respect filters or ranger flags.
+|-
+|E:shootPos() || [[File:Type-Vector.png]] || Returns a players shoot position
+|-
+|E:aimEntity() || [[File:Type-Entity.png]] || Returns the entity that the entity is aiming at
+|-
+|E:aimBone() || [[File:Type-Bone.png]] || Returns the bone the player is currently aiming at
+|-
+|E:aimPos() || [[File:Type-Vector.png]] || Returns the point that the entity is looking at
+|-
+|E:aimNormal() || [[File:Type-Vector.png]] || Returns a normalized directional vector perpendicular to the surface pointed at
+|-
+|E:frags() || [[File:Type-Number.png]] || Returns the number of kills the player has made
+|-
+|E:deaths() || [[File:Type-Number.png]] || Returns the number of times the player died
+|-
+|E:team() || [[File:Type-Number.png]] || Returns the team number a player is on
+|-
+|N:teamName() || [[File:Type-String.png]] || Returns the name of the team associated with the team number
+|-
+|teamColor(N) || [[File:Type-Vector.png]] || Returns the color of the team associated with the team number
+|-
+|E:forward() || [[File:Type-Vector.png]] || Gets the forward direction of the entity <sup>2)</sup>
+|-
+|E:right() || [[File:Type-Vector.png]] || Gets the right direction of the entity
+|-
+|E:up() || [[File:Type-Vector.png]] || Gets the up direction of the entity
+|-
+|E:vel() || [[File:Type-Vector.png]] || Gets the velocity of the entity
+|-
+|E:velL() || [[File:Type-Vector.png]] || Gets the local velocity of the entity
+|-
+|E:boxCenter() || [[File:Type-Vector.png]] || Gets the center of the entity's bounding box, as a local position vector
+|-
+|E:boxCenterW() || [[File:Type-Vector.png]] || Same as E:toWorld(E:boxCenter()), but is slightly faster because Lua does the toWorld for you (This convenience function was added because you tend to use toWorld(boxCenter()) a lot when using applyForce & co.)
+|-
+|E:boxMax() || [[File:Type-Vector.png]] || Gets the maximum local XYZ of the entity's bounding box (the "highest" corner), as a local position vector
+|-
+|E:boxMin() || [[File:Type-Vector.png]] || Gets the minimum local XYZ of the entity's bounding box (the "lowest" corner), as a local position vector
+|-
+|E:boxSize() || [[File:Type-Vector.png]] || Gets the dimensions of the entity's bounding box as a vector (length, width, height)
+|- 
+|E:nearestPoint(V) || [[File:Type-Vector.png]] || Returns the closest point on the edge of the entity's bounding box to the given vector.
+|-
+|E:aabbMax() || [[File:Type-Vector.png]] || Gets the maxmimum local position of the entity's axis aligned bounding box.
+|-
+|E:aabbMin() || [[File:Type-Vector.png]] || Gets the minimum local position of the entity's axis aligned bounding box.
+|-
+|E:aabbSize() || [[File:Type-Vector.png]] || Gets the size of the entity's axis aligned bounding box.
+|-
+|E:toWorld(V) || [[File:Type-Vector.png]] || Transforms from a vector local to ''E'' to a world vector.
+|-
+|E:toLocal(V) || [[File:Type-Vector.png]] || Transforms from a world vector to a vector local to ''E''.
+|-
+|E:toWorld(A) || [[File:Type-Angle.png]] || Transforms from an angle local to ''E'' to a world angle.
+|-
+|E:toLocal(A) || [[File:Type-Angle.png]] || Transforms from a world angle to an angle local to ''E''.
+|-
+|E:toWorldAxis(V) || [[File:Type-Vector.png]] || Transforms an axis local to ''E'' to a global axis.
+|-
+|E:toLocalAxis(V) || [[File:Type-Vector.png]] || Transforms a world axis to an axis local to ''E''.
+|-
+|E:angVel() || [[File:Type-Angle.png]] || Gets the angular velocity of the entity
+|-
+|E:angVelVector() || [[File:Type-Vector.png]] || Returns local rotation axis, velocity and direction given as the vector's direction, magnitude and sense
+|-
+|E:angles() || [[File:Type-Angle.png]] || Gets the pitch, yaw and roll of the entity
+|-
+|E:radius() || [[File:Type-Number.png]] || Gets the size of the object (not precisely, but useful)
+|-
+|E:height() || [[File:Type-Number.png]] || Gets the height of a player or npc
+|-
+|E:bearing(V) || [[File:Type-Number.png]] || Gets the bearing from the entity to the vector
+|-
+|E:elevation(V) || [[File:Type-Number.png]] || Gets the elevation from the entity to the vector
+|-
+|E:heading(V) || [[File:Type-Angle.png]] || Gets the elevation and bearing from the entity to the vector
+|-
+|E:health() || [[File:Type-Number.png]] || Gets the health of the entity
+|-
+|E:armor() || [[File:Type-Number.png]] || Gets the armor of the player
+|-
+|E:volume() || [[File:Type-Number.png]] || Gets the volume of the entity
+|-
+|E:mass() || [[File:Type-Number.png]] || Gets the mass of the entity
+|-
+|E:timeConnected() || [[File:Type-Number.png]] || Returns a players time connected to a server
+|-
+|E:massCenter() || [[File:Type-Vector.png]] || Gets the Center of Mass of the entity
+|-
+|E:massCenterL() || [[File:Type-Vector.png]] || Gets the center of mass as a local vector
+|-
+|E:setMass(N) || &nbsp; || Sets the mass of the entity (between 0.001 and 50,000)
+|-
+|E:inertia() || [[File:Type-Vector.png]] || Gets the principal components of the entity's inertia tensor in the form ( I<sub>xx</sub>, I<sub>yy</sub>, I<sub>zz</sub> )
+|-
+|E:elasticity() || [[File:Type-Number.png]] || Gets the elasticity (bounciness) of the entity
+|-
+|E:friction() || [[File:Type-Number.png]] || Gets the friction of the entity
+|-
+|E:applyForce(V) || &nbsp; || Applies force to the entity according to the given vector's direction and magnitude
+|-
+|E:applyOffsetForce(V,V) || &nbsp; || Applies force to the entity according to the first vector from the location of the second
+|-
+|E:applyAngForce(A) || &nbsp; || Applies torque to the entity according to the given local angle
+|-
+|E:applyTorque(V) || &nbsp; || Applies torque according to the given local vector, representing the torque axis, magnitude and direction
+|-
+|E:isPlayer() || [[File:Type-Number.png]] || Is the entity a player?
+|-
+|E:isOnFire() || [[File:Type-Number.png]] || Is the entity on fire?
+|-
+|E:isWeapon() || [[File:Type-Number.png]] || Is the entity a weapon?
+|-
+|E:isNPC() || [[File:Type-Number.png]] || Is the entity a NPC?
+|-
+|E:isFrozen() || [[File:Type-Number.png]] || Is the entity frozen?
+|-
+|E:isVehicle() || [[File:Type-Number.png]] || Is the entity a vehicle?
+|-
+|E:inVehicle() || [[File:Type-Number.png]] || Is the player in a vehicle?
+|-
+|E:isWorld() || [[File:Type-Number.png]] || Is the entity the world?
+|-
+|E:isOnGround() || [[File:Type-Number.png]] || Is the player/NPC resting on something?
+|-
+|E:isUnderWater() || [[File:Type-Number.png]] || Is the entity under water?
+|-
+|E:isPlayerHolding() || [[File:Type-Number.png]] || Is the entity being held by a player?
+|-
+|E:isAdmin() || [[File:Type-Number.png]] || Is the player an admin?
+|-
+|E:isSuperAdmin() || [[File:Type-Number.png]] || Is the player a super admin?
+|-
+|E:isAlive() || [[File:Type-Number.png]] || Is the player or NPC alive?
+|-
+|E:isCrouch() || [[File:Type-Number.png]] || Is the player crouching?
+|-
+|E:inNoclip() || [[File:Type-Number.png]] || Is the player in noclip mode?
+|-
+|E:friends() || [[File:Type-Array.png]] || Returns an array of players on the prop protection friends list. 
+|-
+|E:trusts(E2) || [[File:Type-Number.png]] || Is E2 on the prop protection friends list of E?
+|-
+|E:keyAttack1() || [[File:Type-Number.png]] || Is the player pressing their primary fire key?
+|-
+|E:keyAttack2() || [[File:Type-Number.png]] || Is the player pressing their secondary fire key?
+|-
+|E:keyUse() || [[File:Type-Number.png]] || Is the player pressing their use key?
+|-
+|E:keyReload() || [[File:Type-Number.png]] || Is the player pressing their reload key?
+|-
+|E:keyZoom() || [[File:Type-Number.png]] || Is the player pressing their zoom key?
+|-
+|E:keyWalk() || [[File:Type-Number.png]] || Is the player pressing their walk key?
+|-
+|E:keySprint() || [[File:Type-Number.png]] || Is the player pressing their sprint key?
+|-
+|E:keyDuck() || [[File:Type-Number.png]] || Is the player pressing their duck key?
+|-
+|E:keyTurnLeft() || [[File:Type-Number.png]] || Is the player pressing their turn left key?
+|-
+|E:keyTurnRight() || [[File:Type-Number.png]] || Is the player pressing their turn right key?
+|-
+|E:keyPressed( S ) || [[File:Type-Number.png]] || Is the player pressing the specified key? List of keys here: http://wiki.garrysmod.com/page/Enums/KEY You don't need to write "KEY_", and they're case insensitive.
+|-
+|E:isTyping() || [[File:Type-Number.png]] || Is the player typing a message in chat?
+|-
+|E:driver() || [[File:Type-Entity.png]] || Returns the driver of the vehicle if there is one, nil otherwise
+|-
+|E:passenger() || [[File:Type-Entity.png]] || Returns the passenger of the vehicle if there is one, in single seat pods this will return the driver.
+|-
+|E:vehicle() || [[File:Type-Entity.png]] || Returns the entity of the vehicle that the specified player is in
+|-
+|E:lockPod(N)  || &nbsp; || 1 locks and 0 unlocks vehicle
+|-
+|E:ejectPod() || &nbsp; || Ejects player in vehicle
+|-
+|E:killPod() || &nbsp; || Kills player in vehicle
+|-
+|E:weapon() || [[File:Type-Entity.png]] || Returns the weapon that player E is currently holding
+|-
+|E:clip1() || [[File:Type-Number.png]] || Returns the amount of ammo in the primary clip of weapon E, -1 if there is no primary clip
+|-
+|E:clip2() || [[File:Type-Number.png]] || Returns the amount of ammo in the secondary clip of weapon E, -1 if there is no secondary clip <sup>1)</sup>
+|-
+|E:primaryAmmoType() || [[File:Type-String.png]] || Returns the type of primary ammo of weapon E as a number in a string
+|-
+|E:secondaryAmmoType() || [[File:Type-String.png]] || Returns the type of secondary ammo of weapon E as number in a string
+|-
+|E:ammoCount(S) || [[File:Type-Number.png]] || Returns the amount of stored ammo of type S on player E, excluding current clip
+|-
+|E:tool() || [[File:Type-String.png]] || returns the name of the tool the player E is currently holding
+|-
+|E:removeTrails() || &nbsp; || Removes the trail from ''E''
+|-
+|E:setTrails(N,N,N,S,V,N) || &nbsp; || StartSize, EndSize, Length, Material, Color (RGB), Alpha<br />Adds a trail to ''E'' with the specified attributes.
+|-
+|E:setTrails(N,N,N,S,V,N,N,N) || &nbsp; || StartSize, EndSize, Length, Material, Color (RGB), Alpha, AttachmentID, Additive<br />Adds a trail to ''E'' with the specified attributes.
+|-
+|E:lookupAttachment(string attachmentName) || [[File:Type-Number.png]] || Returns ''E'''s attachment ID associated with ''attachmentName''
+|-
+|E:attachmentPos(attachmentID) || [[File:Type-Vector.png]] || Returns ''E'''s attachment position associated with ''attachmentID''
+|-
+|E:attachmentAng(attachmentID) || [[File:Type-Angle.png]] || Returns ''E'''s attachment angle associated with ''attachmentID''
+|-
+|E:attachmentPos(string attachmentName) || [[File:Type-Vector.png]] || Same as ''E'':attachmentPos(''E'':lookupAttachment(''attachmentName''))
+|-
+|E:attachmentAng(string attachmentName) || [[File:Type-Angle.png]] || Same as ''E'':attachmentAng(''E'':lookupAttachment(''attachmentName''))
+|}
+:<sup>1)</sup> This is not the stored amount, no known weapon has a secondary clip, the AR2 and smg only have a storage, not a clip
+:<sup>2)</sup> For <b>most</b> valid entities, E:
+<div style="margin-left:15%;"><lua>E:toLocal(E:pos()+E:forward()) == vec(1, 0, 0)
+E:toLocal(E:pos()+E:right())   == vec(0,-1, 0)
+E:toLocal(E:pos()+E:up())      == vec(0, 0, 1)</lua></div>
+:Some entities (vehicles for instance) have differing axes.
+
+Attachment documentation at http://www.wiremod.com/forum/wiremod-tutorials/14813-e2-entity-attachment-documentation.html
