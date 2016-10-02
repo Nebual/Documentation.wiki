@@ -240,10 +240,8 @@ Expression2 uses several datatypes and to keep the wiki at a reasonable size we 
 |}
 
 ===Number===
-====Description====
 Numbers, lots of them...
 
-====Commands====
 {|style="background:#E6E6FA"
 !align="left" width="150"| Function
 !align="left" width="60"| Returns
@@ -417,10 +415,8 @@ Numbers, lots of them...
 
 ===String===
 
-====Description====
 String support allows you to manipulate text with E2. Text screens now have an input for strings.
 
-====Commands====
 Create a string by wrapping the text in quotation marks, for example; "text goes here". Equal (==) and Not equal (!=) operators are available, as is concatenation (+), for joining strings and numbers in any order. Concatenation returns a string. The first character of a string has the index 1. Negative indices are counted from the end of the string, with the last character being -1. Positive indices will be capped to the string's length.
 {|style="background:#E6E6FA"
 !align="left" width="150"| Function
@@ -499,14 +495,12 @@ Create a string by wrapping the text in quotation marks, for example; "text goes
 |}
 
 ===Entity===
-====Description====
 These entity functions allow you to get information from, and directly manipulate, entities in the game world (such as props). Entities can be found using many methods, from target finders, entity markers and even the expression itself with entity() from selfaware.
 
 Since the expression collects the data directly from the entity, it is much faster to handle calculations from within the E2 than having a beacon-sensor send its information to the gate.
 
 A valid entity will return true in an if-statement. This is helpful for preventing LUA errors resulting from using entity commands on entities which have been destroyed.
 
-====Commands====
 The only operators available for entities are equal and not equal. In addition, if(Entity) will return true only if there is a valid entity.
 {|style="background:#E6E6FA"
 !align="left" width="150"| Function
