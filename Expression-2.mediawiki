@@ -2158,7 +2158,6 @@ The following functions allow you to get various information about the server, s
 |}
 
 : {{tip|To get a list of all possible parameters for maxOfType(), open the console and type "find sbox_max".  If you need "sbox_maxragdolls", you can simply pass "ragdolls" in the function.}} 
-[[Category:Expression 2]]
 
 === Constraint ===
 
@@ -3254,9 +3253,9 @@ Tip: You can also use N:toString(2) and S:toNumber(2) to perform bitwise manipul
 ===E2 Variable Scopes===
 '''Developed by:''' Rusketh
 Variables in E2 can now be assigned to scopes, unlike previous versions of E2 where all variables were global.
- 
+
 A global variable is one that can be accessed from every point inside the E2 code, unlike local variables which can only be accessed from inside the block they are declared.
- 
+
 When your E2 code starts to get complex, local variables are a useful way to insure that only one block of code has access to its own set of variables. This prevents scripting errors when one block of code inadvertently modifies variables used by another block of code.
  
 All variables defined as either an Input, an Output or a Peristant variable will always be in the global scope. Custom functions will run inside their own environment meaning they only have access to global variables and variables defined inside their own scopes.
@@ -3269,7 +3268,9 @@ All variables defined as either an Input, an Output or a Peristant variable will
  }
 
 ===Include directive===
+
 '''Developed by:''' Divran, Rusketh
+
 This extension allows you to split up an E2 into several files and then include the code in those files in your main E2, which can help keep things more organized when your expressions gets more complex.
 
 {|style="background:#E6E6FA"
